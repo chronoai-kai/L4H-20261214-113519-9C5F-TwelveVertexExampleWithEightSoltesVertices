@@ -1,0 +1,80 @@
+{
+  "clauses": [
+    {
+      "excerpt": "first constructed",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  recordedGraph.Connected ∧\n    {x : Fin 12 | (erasedGraph x).Connected ∧\n      doubledWiener (erasedGraph x) = doubledWiener recordedGraph}.ncard = 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-6664dd93f46150c0283d1345032b2319e0818634",
+  "reading": {
+    "en": {
+      "contribution": "This graph realizes the two-thirds proportion cited in the introduction by checking each deletion separately.",
+      "credit": "Akhmejanova, Olmezov, Volostnov, Vorobyev, Vorob’ev and Yarovikov give the graph. Dobrynin cites their example in the selected edition.",
+      "motivation": "This graph realizes the two-thirds proportion cited in the introduction by checking each deletion separately.",
+      "statement": "Label the vertices of a twelve-cycle consecutively from zero to eleven. Add the edges from zero to two, from three to five, from six to eight, and from nine to eleven. The resulting graph is connected. Exactly eight vertices have connected single-vertex deletions with the same Wiener index as the original graph.",
+      "title": "A twelve-vertex graph with eight Šoltés vertices"
+    },
+    "zh": {
+      "contribution": "该图实现了引言所述的三分之二比例，可以逐个检查删点。",
+      "credit": "Akhmejanova、Olmezov、Volostnov、Vorobyev、Vorob’ev 和 Yarovikov 给出了该图。Dobrynin 在所选版本中引用了这一例子。",
+      "motivation": "该图实现了引言所述的三分之二比例，可以逐个检查删点。",
+      "statement": "将十二顶点圈依次编号为零至十一，并添加零与二、三与五、六与八以及九与十一之间的边。所得图连通。恰有八个顶点在单独删除后仍使图连通且维纳指数保持不变。",
+      "title": "具有八个 Šoltés 顶点的十二顶点图"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C5F-TwelveVertexExampleWithEightSoltesVertices",
+  "review_scope": {
+    "boundary_cases": "The four degree-two deletions and the eight degree-three deletions are all included.",
+    "correspondence": {
+      "conclusion": "Label the vertices of a twelve-cycle consecutively from zero to eleven. Add the edges from zero to two, from three to five, from six to eight, and from nine to eleven. The resulting graph is connected. Exactly eight vertices have connected single-vertex deletions with the same Wiener index as the original graph.",
+      "correspondence": "The zero-based Lean labels are one less than the labels in the cited example.",
+      "definitions": "Use a cycle and four specified chord edges. Twice the Wiener index is the sum of all ordered distances.",
+      "hypotheses": "All graphs are finite, simple and undirected. Vertex deletion means the induced graph on the remaining vertices. The Wiener index is the sum over unordered vertex pairs.",
+      "reviewer": "site-review-fPh_JEXsuKhKJQniJ8Xw43gLJKHg-1JGCGVs3RsGuyQ",
+      "scope": "Page 1, Section 1, graph with two thirds Šoltés vertices",
+      "source_statement": "first constructed"
+    },
+    "dependencies": "Mathlib simple graphs, graph distance and finite sums. Direct enumeration of shortest paths in each induced deletion.",
+    "domains": "Finite simple graphs and all vertices of the specified graph of order twelve.",
+    "nonvacuity": "The cycle connects the starting graph, and the remaining cycle edges give a spanning path after any single vertex deletion.",
+    "preparer": "site-publication-6664dd93f46150c0283d1345032b2319e0818634",
+    "reviewer": "site-review-fPh_JEXsuKhKJQniJ8Xw43gLJKHg-1JGCGVs3RsGuyQ",
+    "source_sha256": "267699e053e9312c375c4f76e0062a9416fddc3093fa7f700bde7b7cd6748e7e",
+    "target_digest": "15c765686a0f47670cb46bccb74a2e794480ecf4fac493195b0212bc1683bc76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Margarita Akhmejanova",
+      "Konstantin Olmezov",
+      "Aleksei Volostnov",
+      "Ilya Vorobyev",
+      "Konstantin Vorob’ev",
+      "Yury Yarovikov"
+    ],
+    "locator": "Page 1, Section 1, graph with two thirds Šoltés vertices",
+    "path": "README.md",
+    "prior_credit": "Akhmejanova, Olmezov, Volostnov, Vorobyev, Vorob’ev and Yarovikov give the graph. Dobrynin cites their example in the selected edition.",
+    "revision": "6664dd93f46150c0283d1345032b2319e0818634",
+    "sha256": "267699e053e9312c375c4f76e0062a9416fddc3093fa7f700bde7b7cd6748e7e"
+  },
+  "source_digest": "267699e053e9312c375c4f76e0062a9416fddc3093fa7f700bde7b7cd6748e7e",
+  "sources": {
+    "README.md": {
+      "sha256": "267699e053e9312c375c4f76e0062a9416fddc3093fa7f700bde7b7cd6748e7e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef chordSet : Finset (Sym2 (Fin 12)) :=\n  {s((0 : Fin 12),2),s((3 : Fin 12),5),s((6 : Fin 12),8),s((9 : Fin 12),11)}\n\ndef recordedGraph : SimpleGraph (Fin 12) :=\n  cycleGraph 12 ⊔ SimpleGraph.fromEdgeSet (chordSet : Set (Sym2 (Fin 12)))\n\ndef erasedGraph (x : Fin 12) : SimpleGraph {v : Fin 12 // v ≠ x} :=\n  recordedGraph.induce {v | v ≠ x}\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\ndef wishpool_target_prop : Prop :=\n  recordedGraph.Connected ∧\n    {x : Fin 12 | (erasedGraph x).Connected ∧\n      doubledWiener (erasedGraph x) = doubledWiener recordedGraph}.ncard = 8\n",
+    "state": "preparing",
+    "target_digest": "15c765686a0f47670cb46bccb74a2e794480ecf4fac493195b0212bc1683bc76"
+  },
+  "target_id": "proposition"
+}
