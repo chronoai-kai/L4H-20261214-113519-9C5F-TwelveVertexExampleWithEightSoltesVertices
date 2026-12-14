@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "八个弦端点删去后指数仍为一百六十六。删去其余四个顶点时指数为一百三十五。",
+      "clause": "source-claim",
+      "conclusion": "恰有八种单点删除保持指数。Lean 要求每个计入的删点后连通且双倍距离和与原图相等。",
+      "definitions": "零起点编号对应文献的一起点编号。四条弦分别连接编号相差二的指定顶点，图删除用诱导子图。",
+      "dependencies": "使用 Mathlib 的十二顶点圈、无序边、诱导子图及有限基数。有限距离核对采用图上广度优先搜索。",
+      "hypotheses": "原图含完整十二圈，所以连通。任意删去圈上的一个顶点后，原圈的剩余边形成十一顶点路径。",
+      "nonvacuity": "逐个用广度优先搜索复算十二次删除，八个弦端点恰好满足条件，其他四个顶点均不满足。",
+      "quantifiers": "这一例子固定一张十二顶点图，并检查全体十二个单顶点删除。",
+      "scope_and_credit": "Akhmejanova 等人的第一例和图三给出四条弦及八个三度顶点。Dobrynin 的引言引用该固定实例。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "509832fab656cd41688f887071d9c6492823169f85db1a5f42126514c8cd99ea",
+  "repository": "lean4human/L4H-20261214-113519-9C5F-TwelveVertexExampleWithEightSoltesVertices",
+  "reviewer_operation": "site-review-fPh_JEXsuKhKJQniJ8Xw43gLJKHg-1JGCGVs3RsGuyQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "这一例子固定一张十二顶点图，并检查全体十二个单顶点删除。。零起点编号对应文献的一起点编号。四条弦分别连接编号相差二的指定顶点，图删除用诱导子图。。原图含完整十二圈，所以连通。任意删去圈上的一个顶点后，原圈的剩余边形成十一顶点路径。。恰有八种单点删除保持指数。Lean 要求每个计入的删点后连通且双倍距离和与原图相等。。八个弦端点删去后指数仍为一百六十六。删去其余四个顶点时指数为一百三十五。。逐个用广度优先搜索复算十二次删除，八个弦端点恰好满足条件，其他四个顶点均不满足。。使用 Mathlib 的十二顶点圈、无序边、诱导子图及有限基数。有限距离核对采用图上广度优先搜索。。Akhmejanova 等人的第一例和图三给出四条弦及八个三度顶点。Dobrynin 的引言引用该固定实例。",
+  "source_digest": "267699e053e9312c375c4f76e0062a9416fddc3093fa7f700bde7b7cd6748e7e",
+  "target_id": "proposition"
+}
