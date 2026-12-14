@@ -9,5 +9,38 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113519-9C5F-TwelveVertexExampleWithEightSoltesVertices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "15c765686a0f47670cb46bccb74a2e794480ecf4fac493195b0212bc1683bc76",
+      "source": {
+        "revision": "6664dd93f46150c0283d1345032b2319e0818634",
+        "path": "README.md",
+        "sha256": "267699e053e9312c375c4f76e0062a9416fddc3093fa7f700bde7b7cd6748e7e",
+        "authors": [
+          "Margarita Akhmejanova",
+          "Konstantin Olmezov",
+          "Aleksei Volostnov",
+          "Ilya Vorobyev",
+          "Konstantin Vorob’ev",
+          "Yury Yarovikov"
+        ],
+        "locator": "Page 1, Section 1, graph with two thirds Šoltés vertices",
+        "prior_credit": "Akhmejanova, Olmezov, Volostnov, Vorobyev, Vorob’ev and Yarovikov give the graph. Dobrynin cites their example in the selected edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "Label the vertices of a twelve-cycle consecutively from zero to eleven. Add the edges from zero to two, from three to five, from six to eight, and from nine to eleven. The resulting graph is connected. Exactly eight vertices have connected single-vertex deletions with the same Wiener index as the original graph.",
+          "title": "A twelve-vertex graph with eight Šoltés vertices",
+          "value": "This graph realizes the two-thirds proportion cited in the introduction by checking each deletion separately."
+        },
+        "zh": {
+          "statement": "将十二顶点圈依次编号为零至十一，并添加零与二、三与五、六与八以及九与十一之间的边。所得图连通。恰有八个顶点在单独删除后仍使图连通且维纳指数保持不变。",
+          "title": "具有八个 Šoltés 顶点的十二顶点图",
+          "value": "该图实现了引言所述的三分之二比例，可以逐个检查删点。"
+        }
+      }
+    }
+  }
 }
